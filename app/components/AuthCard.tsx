@@ -2,6 +2,7 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
+import { createUserProfile } from "../lib/firebase/firestore";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -28,12 +29,13 @@ export default function AuthCard() {
     setError("");
     setLoading(true);
 
-    try {
+  try {
       if (mode === "signup") {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         if (name) {
           await updateProfile(cred.user, { displayName: name });
         }
+        await createUserProfile(cred.user.uid, name || "Traveler", email);
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
