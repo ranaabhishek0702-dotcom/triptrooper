@@ -1,5 +1,6 @@
 "use client";
 
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import {
   createUserWithEmailAndPassword,
@@ -18,7 +19,9 @@ export default function AuthCard() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,15 +86,24 @@ export default function AuthCard() {
           onChange={(e) => setEmail(e.target.value)}
           className="bg-transparent border-b-2 border-paper/30 focus:border-gold outline-none py-2 text-paper placeholder:text-paper/40 font-body"
         />
-        <input
-          type="password"
-          required
-          minLength={6}
-          placeholder="Enter your password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="bg-transparent border-b-2 border-paper/30 focus:border-gold outline-none py-2 text-paper placeholder:text-paper/40 font-body"
-        />
+        <div className="relative">
+          <input
+            type={showPassword ? "text" : "password"}
+            required
+            minLength={6}
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="w-full bg-transparent border-b-2 border-paper/30 focus:border-gold outline-none py-2 pr-8 text-paper placeholder:text-paper/40 font-body"
+          />
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-0 top-1/2 -translate-y-1/2 text-paper/50 hover:text-paper transition-colors"
+          >
+            {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </div>
 
         <button
           type="submit"
